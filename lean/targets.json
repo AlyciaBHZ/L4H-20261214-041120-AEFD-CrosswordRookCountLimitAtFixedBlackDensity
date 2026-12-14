@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-041120-AEFD-CrosswordRookCountLimitAtFixedBlackDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b00b15c4140581edd6ffef5e3fc99e5cc443826076a41d1866861fe0e9bad07a",
+      "source": {
+        "revision": "1b26f13b1ab857e46234f9e0417e4858780477d5",
+        "path": "README.md",
+        "sha256": "319431c74a62d345f03f5bfdac91d90d1c9b3f84aab21ea1b4fa6ff439fe081e",
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "Page 7, Question 2.6, the limit existence question",
+        "prior_credit": "Lewis and Won posed the question after their upper bound for general grids and their example of grids with many rook placements."
+      },
+      "reading": {
+        "en": {
+          "statement": "In a crossword grid, an across word is a maximal contiguous run of white squares in a row, and a down word is such a run in a column. Let $\\mathrm{RP}(G)$ be the set of subsets of white squares of $G$ that contain exactly one square in each across word and each down word.\n\nFor a fixed black square density $\\kappa$ and each admissible side length $n$, set\n$$M_n(\\kappa)=\\max_{G}|\\mathrm{RP}(G)|,$$\nwhere $G$ ranges over all $n\\times n$ grids with exactly $\\kappa n^2$ black squares. For every admissible density $\\kappa$, does the finite real limit\n$$\\lim_{\\substack{n\\to\\infty\\\\ \\kappa n^2\\in\\mathbb Z}} n^{-2}\\ln M_n(\\kappa)$$\nexist?",
+          "title": "Existence of the fixed black density limit for maximum crossword rook counts",
+          "value": "The question asks whether the largest number of complete rook placements has a well-defined normalized logarithmic growth rate at each fixed black square density."
+        },
+        "zh": {
+          "statement": "填字网格中的横词是同一行内的极大连续白格段，竖词是同一列内的极大连续白格段。记 $\\mathrm{RP}(G)$ 为网格 $G$ 中恰好在每个横词和每个竖词内各占一格的所有白格子集。\n\n固定黑格密度 $\\kappa$。对每个可实现的边长 $n$，令\n$$M_n(\\kappa)=\\max_{G}|\\mathrm{RP}(G)|,$$\n其中 $G$ 遍历恰有 $\\kappa n^2$ 个黑格的所有 $n\\times n$ 网格。对每个可实现的密度 $\\kappa$，有限实数极限\n$$\\lim_{\\substack{n\\to\\infty\\\\ \\kappa n^2\\in\\mathbb Z}} n^{-2}\\ln M_n(\\kappa)$$\n是否存在？",
+          "title": "固定黑格密度下填字网格最大车放置计数的极限是否存在",
+          "value": "本题研究固定黑格密度下，完整车放置的最大计数是否具有确定的归一化对数增长率。"
+        }
+      }
+    }
+  }
 }
