@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single white cell forms a word when its neighbors in that direction are black or outside the board.",
+      "clause": "words",
+      "conclusion": "The interval conditions relate precisely the cells in a common maximal white run in the corresponding direction.",
+      "definitions": "Across means equal row and an entirely white inclusive column interval. Down means equal column and an entirely white inclusive row interval.",
+      "dependencies": "The definitions use the finite row and column orders and membership in the set of black squares.",
+      "hypotheses": "The black cells form an arbitrary subset of the finite board for these definitions.",
+      "nonvacuity": "Every white cell belongs to a horizontal run and a vertical run, so testing at each white cell covers every word.",
+      "quantifiers": "The two relations apply to any two cells of the same finite square board.",
+      "scope_and_credit": "These are the horizontal and vertical words defined by Lewis and Won in Section Two on page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-black grid has a unique empty placement. The all-white square grid has one complete placement for each permutation.",
+      "clause": "complete-placement-count",
+      "conclusion": "The filter cardinality equals the count of all complete non-attacking placements on the chosen grid.",
+      "definitions": "The filter on the board powerset enumerates the subsets consisting of white cells that meet the two uniqueness conditions.",
+      "dependencies": "The definition depends on the two run relations and finite-set powerset, filter, and cardinality.",
+      "hypotheses": "A chosen rook must lie outside the black set and each run represented by a white cell must contain a rook.",
+      "nonvacuity": "A grid with unequal numbers of across and down words has count zero and remains among the grids compared.",
+      "quantifiers": "For each white cell the target asks for a unique selected cell in its across word and a unique selected cell in its down word.",
+      "scope_and_credit": "Lewis and Won define complete placements on page three and use their count in Question Two point Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the two density endpoints there is a unique coloring at every positive side length, so the same maximum rule applies.",
+      "clause": "density-and-maximum",
+      "conclusion": "The witness and the universal comparison force the unique natural number that is the greatest placement count for this density and size.",
+      "definitions": "The density predicate equates black cardinality with density times the square of the side length. The maximum combines attainment with an upper bound.",
+      "dependencies": "The comparison uses the complete-placement count and the cardinalities of finite square boards.",
+      "hypotheses": "Every assignment of the prescribed number of black cells is eligible, with white cells given by its complement in the square board.",
+      "nonvacuity": "For an admissible size the board admits a subset of the requisite cardinality, and the finite family of such subsets attains the maximum.",
+      "quantifiers": "With the density and size fixed, the target requires one grid attaining the count and compares it with every grid of that density and size.",
+      "scope_and_credit": "The first interrogative of Question Two point Six takes the maximum across all grids with the specified density.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoint densities are admissible at every positive side length and the zero side length is excluded.",
+      "clause": "admissible-domain",
+      "conclusion": "For a reduced fraction with positive denominator the integer condition is equivalent to divisibility of the squared side length by that denominator.",
+      "definitions": "Admissibility is expressed by a natural number at most the number of cells whose rational cast is the prescribed black count.",
+      "dependencies": "This clause uses rational arithmetic and the capacity of a square board for a prescribed black cell count.",
+      "hypotheses": "Density lies between zero and one inclusive. The positive side length must permit an integer black count of that exact density.",
+      "nonvacuity": "The positive multiples of a reduced denominator form an unbounded set of admissible side lengths, and the premise also covers every other admissible size.",
+      "quantifiers": "The proposition ranges over every rational density in the closed unit interval and all sufficiently large positive integral side lengths satisfying the exact count premise.",
+      "scope_and_credit": "The exact-size restriction makes the domain of the fixed-density expression in the first interrogative explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty placement gives a positive count on the all-black endpoint. Permutation placements give a positive count on the all-white endpoint.",
+      "clause": "finite-limit",
+      "conclusion": "The absolute error being below each positive tolerance is precisely convergence to a finite real limit along the admissible sizes.",
+      "definitions": "The quantity is the natural logarithm of the positive attained maximum, divided by the real square of the side length.",
+      "dependencies": "The limit formulation uses the size domain, the attained maximum, and the real natural logarithm from Mathlib.",
+      "hypotheses": "The positive maximum ensures the ordinary logarithm is defined. The approximation requirement applies only to sizes admitting the specified black count.",
+      "nonvacuity": "For any black count one can obtain a positive maximum by keeping a subset of diagonal cells white or extending the full white diagonal in order of distance.",
+      "quantifiers": "For each density a real limit is chosen before the positive error tolerance. A threshold then applies to every larger admissible positive side length.",
+      "scope_and_credit": "The frozen proposition formalizes the existence interrogative on page seven. The next sentence independently asks for the value of the limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5bdadd1c00e9766ac86ba174fbcf637dec28e98d49f63525a0a3f0652a9a7c09",
+  "repository": "lean4human/L4H-20261214-041120-AEFD-CrosswordRookCountLimitAtFixedBlackDensity",
+  "reviewer_operation": "site-review-sjMAF1Wmg6_7HMnYMrWYIuo03k0Hg_L0Ngvj2sapyq4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page three of Lewis and Won supplies the grid, word, and complete placement definitions. Page seven fixes density, maximizes over every grid of the prescribed size and density, takes the natural logarithm, and normalizes by board area. The frozen target covers the entire existence interrogative, including exact admissibility, attainment, positivity and convergence at each realizable density. The independent value interrogative on page seven has its own source coordinate.",
+  "source_digest": "319431c74a62d345f03f5bfdac91d90d1c9b3f84aab21ea1b4fa6ff439fe081e",
+  "target_id": "proposition"
+}

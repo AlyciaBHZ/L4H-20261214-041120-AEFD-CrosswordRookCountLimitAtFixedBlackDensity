@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b00b15c4140581edd6ffef5e3fc99e5cc443826076a41d1866861fe0e9bad07a",
-      "source": {
-        "revision": "1b26f13b1ab857e46234f9e0417e4858780477d5",
-        "path": "README.md",
-        "sha256": "319431c74a62d345f03f5bfdac91d90d1c9b3f84aab21ea1b4fa6ff439fe081e",
-        "authors": [
-          "Joel Brewster Lewis",
-          "Robert Won"
-        ],
-        "locator": "Page 7, Question 2.6, the limit existence question",
-        "prior_credit": "Lewis and Won posed the question after their upper bound for general grids and their example of grids with many rook placements."
-      },
       "reading": {
         "en": {
           "statement": "In a crossword grid, an across word is a maximal contiguous run of white squares in a row, and a down word is such a run in a column. Let $\\mathrm{RP}(G)$ be the set of subsets of white squares of $G$ that contain exactly one square in each across word and each down word.\n\nFor a fixed black square density $\\kappa$ and each admissible side length $n$, set\n$$M_n(\\kappa)=\\max_{G}|\\mathrm{RP}(G)|,$$\nwhere $G$ ranges over all $n\\times n$ grids with exactly $\\kappa n^2$ black squares. For every admissible density $\\kappa$, does the finite real limit\n$$\\lim_{\\substack{n\\to\\infty\\\\ \\kappa n^2\\in\\mathbb Z}} n^{-2}\\ln M_n(\\kappa)$$\nexist?",
@@ -36,7 +23,44 @@
           "title": "固定黑格密度下填字网格最大车放置计数的极限是否存在",
           "value": "本题研究固定黑格密度下，完整车放置的最大计数是否具有确定的归一化对数增长率。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Positive side lengths include one when admissible. The all-white grid has permutation placements and the all-black grid has the empty placement. Both endpoint densities remain in scope.",
+        "correspondence": {
+          "conclusion": "For each fixed density there exists a finite real limit, approached within every positive tolerance at every sufficiently large admissible positive side length.",
+          "correspondence": "The two run relations, filter cardinality, exact black count, attained maximum and real absolute-error condition implement the paper’s quantity and its convergence.",
+          "definitions": "Section Two defines arbitrary black and white grids, maximal white runs along rows and columns, and placements that meet every such run in exactly one square.",
+          "hypotheses": "Exact density on a finite board is a rational number between zero and one. Admissible positive side lengths are precisely those for which the prescribed black count is integral.",
+          "reviewer": "site-review-sjMAF1Wmg6_7HMnYMrWYIuo03k0Hg_L0Ngvj2sapyq4",
+          "scope": "This review covers the first interrogative of Question Two point Six. The conditional question asking for the limit value is a distinct original interrogative on the same page.",
+          "source_statement": "Question Two point Six on page seven asks whether, for each fixed black square density, the natural logarithm of the greatest complete rook placement count divided by the number of cells converges."
+        },
+        "dependencies": "The proposition imports Mathlib and defines its grid, placement count, exact density, and maximum in the frozen target. Source correspondence follows from Section Two and requires no imported result from a related problem.",
+        "domains": "Rows and columns index a finite square board, black and rook cells are finite subsets, density is rational, the count is natural, and the limit and error tolerance are real.",
+        "evidence": {
+          "audit_sha256": "6db0b64813cf0c565b8d4068f345a60b929bf5c4481f2f712fe1f87c580905de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5bdadd1c00e9766ac86ba174fbcf637dec28e98d49f63525a0a3f0652a9a7c09"
+        },
+        "nonvacuity": "At every rational density all positive multiples of the reduced denominator are admissible. A positive maximum is available at each admissible size. For fewer white cells than the side length choose distinct diagonal cells. Otherwise keep the full diagonal white and add the remaining cells in order of distance from it. Each nonempty row and column then has a single white run through its diagonal rook.",
+        "preparer": "site-publication-1b26f13b1ab857e46234f9e0417e4858780477d5",
+        "reviewer": "site-review-sjMAF1Wmg6_7HMnYMrWYIuo03k0Hg_L0Ngvj2sapyq4",
+        "source_sha256": "319431c74a62d345f03f5bfdac91d90d1c9b3f84aab21ea1b4fa6ff439fe081e",
+        "target_digest": "b00b15c4140581edd6ffef5e3fc99e5cc443826076a41d1866861fe0e9bad07a"
+      },
+      "source": {
+        "authors": [
+          "Joel Brewster Lewis",
+          "Robert Won"
+        ],
+        "locator": "Page 7, Question 2.6, the limit existence question",
+        "path": "README.md",
+        "prior_credit": "Lewis and Won posed the question after their upper bound for general grids and their example of grids with many rook placements.",
+        "revision": "1b26f13b1ab857e46234f9e0417e4858780477d5",
+        "sha256": "319431c74a62d345f03f5bfdac91d90d1c9b3f84aab21ea1b4fa6ff439fe081e"
+      },
+      "state": "ready",
+      "target_digest": "b00b15c4140581edd6ffef5e3fc99e5cc443826076a41d1866861fe0e9bad07a"
     }
   }
 }
